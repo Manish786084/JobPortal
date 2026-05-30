@@ -1,0 +1,143 @@
+﻿
+@{
+    ViewBag.Title = "Dashboard";
+}
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    fetch('@Url.Action("GetMonthlyActivityData", "Admin")')
+        .then(response => response.json())
+        .then(data => {
+            const ctx = document.getElementById('lineChart').getContext('2d');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.Labels,
+                    datasets: [
+                        {
+                            label: 'Jobs',
+                            data: data.Jobs,
+                            borderColor: '#007bff',
+                            backgroundColor: 'rgba(0,123,255,0.1)',
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'Internships',
+                            data: data.Internship,  // Correctly using the singular 'Internship'
+                            borderColor: '#28a745',
+                            backgroundColor: 'rgba(40,167,69,0.1)',
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'Users',
+                            data: data.Users,
+                            borderColor: '#ffc107',
+                            backgroundColor: 'rgba(255,193,7,0.1)',
+                            tension: 0.3,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: { mode: 'index', intersect: false }
+                    },
+                    interaction: { mode: 'nearest', axis: 'x', intersect: false },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        });
+</script>
+
+
+
+<center> <h3 class="card-title text-center text-secondary">Dashboard</h3></center>
+<div class="container mt-4">
+
+
+    <div class="row g-4">
+
+        <!-- Total Jobs -->
+        <div class="col-md-4">
+            <div class="card text-white bg-primary h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-briefcase"></i> Total Jobs</h5>
+                    <p class="card-text display-6">@ViewBag.JoblistCount</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Internships -->
+        <div class="col-md-4">
+            <div class="card text-white bg-success h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-list"></i> Total Internships</h5>
+                    <p class="card-text display-6">@ViewBag.Internship</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registered Users -->
+        <div class="col-md-4">
+            <div class="card text-white bg-warning h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-user-alt"></i> Registered Users</h5>
+                    <p class="card-text display-6">@ViewBag.Register</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-md-4">
+            <div class="card text-white bg-danger h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-envelope"></i> Contact Messages</h5>
+                    <p class="card-text display-6">@ViewBag.Contact</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resume Uploads -->
+        <div class="col-md-4">
+            <div class="card text-white bg-dark h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-file-alt"></i> Resumes Uploaded</h5>
+                    <p class="card-text display-6">@ViewBag.ResumeCount</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Info -->
+        <div class="col-md-4">
+            <div class="card text-white bg-secondary h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-user-shield"></i> Admin Role</h5>
+                    <p class="card-text display-6">Super Admin</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mt-4">
+            <div class="row g-4">
+                <!-- Your dashboard cards (e.g., Total Jobs, Total Internships, etc.) -->
+            </div>
+            <div class="card mt-5 shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Monthly Activity Overview</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="lineChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+

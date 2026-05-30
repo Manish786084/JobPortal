@@ -1,0 +1,79 @@
+﻿
+@{
+    ViewBag.Title = "JobList";
+}
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@{
+    ViewBag.Title = "Job Listings";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@{
+    
+    var jobData = ViewBag.JobData as System.Data.DataTable;
+}
+<h3 class="card-title text-center text-secondary">Job List</h3>
+<br/>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>JobId</th>
+            <th>Title</th>
+            <th>No. of Posts</th>
+            <th>Qualification</th>
+            <th>Experience</th>
+            <th>Specialization</th>
+            <th>Last Date to Apply</th>
+            <th>Salary</th>
+            <th>Job Type</th>
+            <th>Company Name</th>
+            <th>Company Logo</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Website</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (jobData != null)
+        {
+            foreach (System.Data.DataRow row in jobData.Rows)
+            {
+                <tr>
+                    <td>@row["JobId"]</td>
+                    <td>@row["Title"]</td>
+                    <td>@row["NoOfPost"]</td>
+                    <td>@row["Qualification"]</td>
+                    <td>@row["Experience"]</td>
+                    <td>@row["Specialization"]</td>
+                    <td>@Convert.ToDateTime(row["LastDateToApply"]).ToString("yyyy-MM-dd")</td>
+                    <td>@row["Salary"]</td>
+                    <td>@row["JobType"]</td>
+                    <td>@row["CompanyName"]</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(row["CompanyImage"].ToString()))
+                        {
+                            <img src="@row["CompanyImage"]" alt="Logo" width="50" height="50" />
+                        }
+                    </td>
+                    <td>@row["Email"]</td>
+                    <td>@row["Address"]</td>
+                    <td>@row["website"]</td>
+                    <td>
+                        <a class="btn btn-outline-danger" href="@Url.Action("DeleteJob", "Admin", new { id = row["JobId"] })"
+                           onclick="return confirm('Are you sure you want to delete this job?');">
+                            Delete
+                        </a> 
+                        <br/>
+                        <br/>
+                        <a class="btn btn-outline-success" href="#">Update</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+

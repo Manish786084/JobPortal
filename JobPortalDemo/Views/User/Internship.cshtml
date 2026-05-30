@@ -1,0 +1,114 @@
+﻿@{
+    ViewBag.Title = "Internship";
+    var data = ViewBag.InternshipData as System.Data.DataTable;
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<style>
+    .d-flex1 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .card-body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .card {
+        width: 100%;
+        height: 260px;
+    }
+
+    .text-truncate {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+</style>
+
+<div class="container my-4">
+    <h2 class="mb-4">Browse Internships</h2>
+
+    <!-- Filter Section -->
+    <form method="get" class="mb-4">
+        <div class="row g-2">
+            <div class="col-md-2">
+                <input type="text" name="title" class="form-control" placeholder="Title" value="@Request.QueryString["title"]" />
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="location" class="form-control" placeholder="Location" value="@Request.QueryString["location"]" />
+            </div>
+            <div class="col-md-2">
+                <select name="jobtype" class="form-control">
+                    <option value="">Job Type</option>
+                    <option value="Full Time" @(Request.QueryString["jobtype"] == "Full Time" ? "selected" : "")>Full Time</option>
+                    <option value="Part Time" @(Request.QueryString["jobtype"] == "Part Time" ? "selected" : "")>Part Time</option>
+                    <option value="Internship" @(Request.QueryString["jobtype"] == "Internship" ? "selected" : "")>Internship</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <input type="number" name="salary" class="form-control" placeholder="Min Salary" value="@Request.QueryString["salary"]" />
+            </div>
+            <div class="col-md-2">
+                <input type="number" name="experience" class="form-control" placeholder="Min Experience (yrs)" value="@Request.QueryString["experience"]" />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-filter"></i> Filter</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Internship Cards -->
+    <div class="row">
+        @if (data != null && data.Rows.Count > 0)
+        {
+            foreach (System.Data.DataRow row in data.Rows)
+            {
+                <div class="col-sm-4 p-2">
+                    <div class="card shadow-sm">
+                        <a href="~/User/Internshipdetails/@row["id"]" style="text-decoration: none; color: inherit;">
+                            <div class="card-body">
+                                <div class="row mb-2">
+                                    <div class="col-4">
+                                        <img src="@row["logo"]" width="55" height="55" alt="Logo" />
+                                    </div>
+                                    <div class="col-8">
+                                        <h5 class="mb-1 text-truncate">@row["title"]</h5>
+                                        <p class="mb-0 text-truncate text-muted">@row["company"]</p>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2" style="max-height: 100px; overflow-y: auto;">
+                                    <div class="col-6">
+                                        <p class="mb-1"><i class="bi bi-person-add"></i> @row["noofpost"]</p>
+                                        <p class="mb-1"><i class="bi bi-currency-rupee"></i> @row["salary"]</p>
+                                        <p class="mb-1"><i class="bi bi-calendar"></i> @row["duration"]</p>
+                                    </div>
+                                    <div class="col-6">
+                                        <p class="mb-1"><i class="bi bi-hourglass-split"></i> @Convert.ToDateTime(row["lastdate"]).ToString("dd-MM-yyyy")</p>
+                                        <p class="mb-1"><i class="bi bi-buildings"></i> @row["jobtype"]</p>
+                                    </div>
+                                    <p class="mb-1 px-3"><i class="bi bi-geo-alt"></i> @row["address"]</p>
+                                </div>
+
+                                <div class="d-flex justify-content-between mt-auto">
+                                    <span class="badge text-bg-secondary">INTERNSHIP</span>
+                                    <span class="text-primary">View Details</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-info text-center">No internships found with the selected filters.</div>
+            </div>
+        }
+    </div>
+</div>

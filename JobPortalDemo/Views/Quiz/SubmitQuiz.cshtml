@@ -1,0 +1,57 @@
+﻿@{
+    ViewBag.Title = "Quiz Result";
+    var resultList = ViewBag.ResultList as List<Tuple<int, string, string>>;
+}
+
+<h2 class="text-center mb-4">Quiz Result</h2>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10 col-sm-12">
+            <div class="card shadow-lg rounded-4">
+                <div class="card-body p-4">
+                    <h4 class="text-center mb-4">Results Overview</h4>
+
+                    <!-- Summary -->
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>Total Questions</h5>
+                        <p class="fs-4 text-primary"><strong>@ViewBag.Total</strong></p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>Correct Answers</h5>
+                        <p class="fs-4 text-success"><strong>@ViewBag.Correct</strong></p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5>Score</h5>
+                        <p class="fs-4 text-danger"><strong>@Math.Round((double)ViewBag.Percentage, 2)%</strong></p>
+                    </div>
+
+                    <hr />
+
+                    <!-- Detailed Answers Comparison -->
+                    <h5 class="mb-3">Answer Review:</h5>
+                    <ul class="list-group">
+                        @foreach (var item in resultList)
+                        {
+                            if (!string.IsNullOrEmpty(item.Item2)) // Show only if answered
+                            {
+                                <li class="list-group-item">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <strong>@item.Item1 - Your Answer:</strong>
+                                            <span class="badge bg-warning text-dark ms-2">@item.Item2</span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <strong>Correct Answer:</strong>
+                                            <span class="badge bg-success text-white ms-2">@item.Item3</span>
+                                        </div>
+                                    </div>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

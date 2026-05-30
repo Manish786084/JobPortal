@@ -1,0 +1,35 @@
+﻿
+@{
+    ViewBag.Title = "VerbalQuestions";
+}
+
+<h2>VerbalQuestions</h2>
+
+<div class="container my-5">
+    <form method="post" action="/Quiz/SubmitQuiz">
+        <ol>
+            @foreach (var q in ViewBag.Questions as List<Dictionary<string, object>>)
+            {
+                <li style="list-style-type: decimal; font-size:18px; margin-bottom: 20px;">
+                    <div class="list-group-item rounded-3 py-3 bg-light">
+                        <strong>Question:</strong> @q["QuestionText"]
+                    </div>
+                    <div class="list-group-item rounded-3 py-3">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <p><input type="radio" name="answers[@q["QuestionId"]]" value="A" required />A. @q["OptionA"]</p>
+                                <p><input type="radio" name="answers[@q["QuestionId"]]" value="C" />C. @q["OptionC"]</p>
+                            </div>
+                            <div class="col-sm-6">
+                                <p><input type="radio" name="answers[@q["QuestionId"]]" value="B" />B. @q["OptionB"]</p>
+                               
+                                <p><input type="radio" name="answers[@q["QuestionId"]]" value="D" />D. @q["OptionD"]</p>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            }
+        </ol>
+        <button type="submit" class="btn btn-success">Submit Quiz</button>
+    </form>
+</div>

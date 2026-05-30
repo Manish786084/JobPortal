@@ -1,0 +1,263 @@
+﻿@*<!DOCTYPE html>
+
+    <html>
+    <head>
+        <meta name="viewport" content="width=device-width" />
+        <title>@ViewBag.Title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin Panel</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <style>
+            body {
+                display: flex;
+            }
+
+            .sidebar {
+                width: 250px;
+                background: #343a40;
+                height: 100vh;
+                padding-top: 20px;
+            }
+
+                .sidebar a {
+                    color: white;
+                    padding: 10px 20px;
+                    display: block;
+                    text-decoration: none;
+                }
+
+                    .sidebar a:hover {
+                        background: #495057;
+                    }
+
+            .content {
+                flex-grow: 1;
+                padding: 20px;
+            }
+
+
+        }
+        </style>
+    </head>
+    <body>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-2">
+                    <div class="sidebar d-flex flex-column justify-content-between vh-100 p-3 position-fixed">
+                        <h3 class="text-light" id="admin-btn">Admin</h3>
+                        <div>
+                            <a href="~/Admin/Dashboard" onclick="loadContent('dashboard.html')">
+                                <i class="fas fa-tachometer-alt">&nbsp;&nbsp;</i> Dashboard
+                            </a>
+
+                            <a href="~/Admin/NewJob" onclick="loadContent('new-job.html')">
+                                <i class="fas fa-plus-circle">&nbsp;&nbsp;</i> Add Job
+                            </a>
+                            <a href="~/Admin/JobList" onclick="loadContent('job-list.html')">
+                                <i class="fas fa-briefcase">&nbsp;&nbsp;</i> Job List
+                            </a>
+                            <a href="~/Admin/AddInternship" onclick="loadContent('new-job.html')">
+                                <i class="fas fa-plus-circle">&nbsp;&nbsp;</i> Add Internship
+                            </a>
+                            <a href="~/Admin/InternshipList" onclick="loadContent('new-job.html')">
+                                <i class="fas fa-plus-circle">&nbsp;&nbsp;</i> Internship List
+                            </a>
+                            <a href="~/Admin/RegisterInfo" onclick="loadContent('resume.html')">
+                                <i class="fas fa-user-alt">&nbsp;&nbsp;</i> Register Info
+                            </a>
+                            <a href="~/Admin/ContactInfo" onclick="loadContent('contact.html')">
+                                <i class="fas fa-envelope">&nbsp;&nbsp;</i> Contact
+                            </a>
+                            <a href="~/Admin/Resume" onclick="loadContent('resume.html')">
+                                <i class="fas fa-file-alt">&nbsp;&nbsp;</i> Resume
+                            </a>
+
+                        </div>
+                        <div class="mt-auto">
+                            <button class="btn btn-danger w-100" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logouts
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-10">
+                    <div class="content" id="content-area">
+                        <h3 class="position-fixed" style="color: #343a40;">Welcome to admin panel</h3>
+                        <br/>
+                        <div>@RenderBody()</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <script>
+            function loadContent(page) {
+                fetch(page)
+                    .then(response => response.text())
+                    .then(data => document.getElementById('content-area').innerHTML = data)
+                    .catch(error => console.log('Error loading page:', error));
+            }
+
+            function logout() {
+                if (confirm('Are you sure you want to logout?')) {
+                    window.location.href = 'logout.html';
+                }
+            }
+        </script>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    </body>
+
+    </html>*@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>@ViewBag.Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        .sidebar a {
+            color: white;
+            padding: 10px 20px;
+            display: block;
+            text-decoration: none;
+        }
+
+            .sidebar a:hover {
+                background: #495057;
+            }
+
+        .content {
+            padding: 20px;
+        }
+
+        .offcanvas-start {
+            background-color: #343a40;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar (with toggle button for small screens) -->
+    <nav class="navbar navbar-dark bg-dark d-md-none">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSidebar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <span class="navbar-brand">Admin Panel</span>
+        </div>
+    </nav>
+
+    <!-- Sidebar for desktop -->
+    <div class="d-none d-md-block bg-dark text-white position-fixed vh-100 sidebar" style="width: 250px;">
+        <h3 class="text-light text-center py-3">Admin</h3>
+        <a href="~/Admin/Dashboard"><i class="fas fa-tachometer-alt"></i>&nbsp;&nbsp; Dashboard</a>
+        <a href="~/Admin/NewJob"><i class="fas fa-plus-circle"></i>&nbsp;&nbsp; Add Job</a>
+        <a href="~/Admin/JobList"><i class="fas fa-briefcase"></i>&nbsp;&nbsp; Job List</a>
+        <a href="~/Admin/AddInternship"><i class="fas fa-plus-circle"></i>&nbsp;&nbsp; Add Internship</a>
+        <a href="~/Admin/InternshipList"><i class="fas fa-list"></i>&nbsp;&nbsp; Internship List</a>
+        <a href="~/Admin/RegisterInfo"><i class="fas fa-user-alt"></i>&nbsp;&nbsp; Register Info</a>
+        <a href="~/Admin/ContactInfo"><i class="fas fa-envelope"></i>&nbsp;&nbsp; Contact</a>
+        <a href="~/Admin/UploadNotes"><i class="fas fa-file-alt"></i>&nbsp;&nbsp; Upload Notes</a>
+        <a href="~/Admin/ViewResumes"><i class="fas fa-file-alt"></i>&nbsp;&nbsp; Resume</a>
+        <div class="dropdown">
+            <a class="dropdown-toggle text-white d-block px-3 py-2" href="#" role="button" data-bs-toggle="dropdown">
+                <i class="fas fa-question-circle"></i>&nbsp;&nbsp; Interview Questions
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+                <li><a class="dropdown-item" href="~/Admin/AddInterviewSection">Add Subject</a></li>
+                <li><a class="dropdown-item" href="~/Admin/AddInterviewQuestion">Add Questions</a></li>
+
+            </ul>
+        </div>
+        <div class="dropdown">
+            <a class="dropdown-toggle text-white d-block px-3 py-2" href="#" role="button" data-bs-toggle="dropdown">
+                <i class="fas fa-question-circle"></i>&nbsp;&nbsp; Upload Quizs
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+                <li><a class="dropdown-item" href="~/Quiz/AddQuizType">Quiz Type</a></li>
+                <li><a class="dropdown-item" href="~/Quiz/AddTopic">Add Topics</a></li>
+                <li><a class="dropdown-item" href="~/Quiz/AddQuestion">Add Questions</a></li>
+            </ul>
+        </div>
+
+        <div class="mt-auto p-3">
+            <button class="btn btn-danger w-100" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Sidebar for small screens (offcanvas) -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasSidebar">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Admin Panel</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <a href="~/Admin/Dashboard"><i class="fas fa-tachometer-alt"></i>&nbsp;&nbsp; Dashboard</a>
+            <a href="~/Admin/NewJob"><i class="fas fa-plus-circle"></i>&nbsp;&nbsp; Add Job</a>
+            <a href="~/Admin/JobList"><i class="fas fa-briefcase"></i>&nbsp;&nbsp; Job List</a>
+            <a href="~/Admin/AddInternship"><i class="fas fa-plus-circle"></i>&nbsp;&nbsp; Add Internship</a>
+            <a href="~/Admin/InternshipList"><i class="fas fa-list"></i>&nbsp;&nbsp; Internship List</a>
+            <a href="~/Admin/RegisterInfo"><i class="fas fa-user-alt"></i>&nbsp;&nbsp; Register Info</a>
+            <a href="~/Admin/ContactInfo"><i class="fas fa-envelope"></i>&nbsp;&nbsp; Contact</a>
+            <a href="~/Admin/UploadNotes"><i class="fas fa-file-alt"></i>&nbsp;&nbsp; Upload Notes</a>
+            <a href="~/Admin/Resume"><i class="fas fa-file-alt"></i>&nbsp;&nbsp; Resume</a>
+            <div class="dropdown">
+                <a class="dropdown-toggle text-white d-block px-3 py-2" href="#" role="button" data-bs-toggle="dropdown">
+                    <i class="fas fa-question-circle"></i>&nbsp;&nbsp; Interview Questions
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                    <li><a class="dropdown-item" href="~/Admin/AddInterviewSection">Add Subject</a></li>
+                    <li><a class="dropdown-item" href="~/Admin/AddInterviewQuestion">Add Questions</a></li>
+
+                </ul>
+            </div>
+            <div class="dropdown">
+                <a class="dropdown-toggle d-block py-2" href="#" role="button" data-bs-toggle="dropdown">
+                    <i class="fas fa-question-circle"></i>&nbsp;&nbsp; Upload Quizs
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                    <li><a class="dropdown-item" href="~/Quiz/AddQuizType">Quiz Type</a></li>
+                    <li><a class="dropdown-item" href="~/Quiz/AddTopic">Add Topics</a></li>
+                    <li><a class="dropdown-item" href="~/Quiz/AddQuestion">Add Questions</a></li>
+                </ul>
+            </div>
+
+            <div class="mt-auto">
+                <button class="btn btn-danger w-100 mt-4" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="content" style="margin-left: 250px;">
+        <div class="container-fluid">
+            <div class="bg-black text-light p-2"> <h3 class="">Welcome to admin panel</h3></div>
+            <br />
+            <div id="content-area">@RenderBody()</div>
+        </div>
+    </div>
+
+    <script>
+    function logout() {
+        if (confirm('Are you sure you want to logout?')) {
+            window.location.href = '@Url.Action("Logout", "Admin")';
+        }
+    }
+    </script>
+
+</body>
+</html>

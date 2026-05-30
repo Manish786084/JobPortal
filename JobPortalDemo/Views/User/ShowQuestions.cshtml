@@ -1,0 +1,66 @@
+﻿@{
+    ViewBag.Title = "Interview Questions";
+    var sectionName = ViewBag.SectionName as string;
+    var questions = ViewBag.Questions as List<Dictionary<string, string>>;
+}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet" />
+
+<style>
+    .question-card {
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+        }
+
+    .card-title {
+        font-size: 1.1rem;
+    }
+
+    .card-text {
+        font-size: 0.95rem;
+    }
+</style>
+
+<div class="container py-5">
+    <h2 class="text-center text-primary mb-4">
+        <i class="fas fa-question-circle me-2"></i> Interview Questions
+    </h2>
+
+    @if (!string.IsNullOrEmpty(sectionName))
+    {
+        <h4 class="text-center text-secondary mb-5">
+            Showing questions for: <span class="fw-bold">@sectionName</span>
+        </h4>
+    }
+
+    <div class="row g-4">
+        @if (questions != null && questions.Count > 0)
+        {
+            foreach (var question in questions)
+            {
+                <div class="col-md-6 col-lg-6">
+                    <div class="card h-100 shadow-sm animate__animated animate__fadeInUp question-card">
+                        <div class="card-body">
+                            <h5 class="card-title text-dark">
+                                <i class="fas fa-circle-question text-info me-2"></i> @question["Question"]
+                            </h5>
+                            <hr />
+                            <p class="card-text text-muted">@Html.Raw(question["Answer"].ToString().Replace("\r\n", "<br />"))</p>
+
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <p class="text-center text-muted fs-5">No questions available for this section.</p>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,85 @@
+﻿
+@{
+    ViewBag.Title = "AddQuestion";
+}
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@*<form method="post">
+        <label>Topic:</label>
+        @Html.DropDownList("TopicId", (SelectList)ViewBag.Topics, "Select Topic")
+        <br />
+
+        <label>Question Text:</label>
+        <textarea name="QuestionText" required></textarea><br />
+
+        <label>Option A:</label>
+        <input type="text" name="OptionA" required /><br />
+        <label>Option B:</label>
+        <input type="text" name="OptionB" required /><br />
+        <label>Option C:</label>
+        <input type="text" name="OptionC" required /><br />
+        <label>Option D:</label>
+        <input type="text" name="OptionD" required /><br />
+
+        <label>Correct Option (A/B/C/D):</label>
+        <input type="text" name="CorrectOption" maxlength="1" required /><br />
+
+        <input type="submit" value="Add Question" />
+    </form>
+
+    <p style="color:green">@ViewBag.Message</p>*@
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0"><i class="fas fa-question-circle"></i> Add Quiz Question</h4>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <div class="mb-3">
+                    <label for="TopicId" class="form-label">Topic</label>
+                    @Html.DropDownList("TopicId", (SelectList)ViewBag.Topics, "Select Topic", new { @class = "form-select", @required = "required" })
+                </div>
+
+                <div class="mb-3">
+                    <label for="QuestionText" class="form-label">Question Text</label>
+                    <textarea class="form-control" name="QuestionText" id="QuestionText" rows="3" required></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="OptionA" class="form-label">Option A</label>
+                        <input type="text" class="form-control" name="OptionA" id="OptionA" required />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="OptionB" class="form-label">Option B</label>
+                        <input type="text" class="form-control" name="OptionB" id="OptionB" required />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="OptionC" class="form-label">Option C</label>
+                        <input type="text" class="form-control" name="OptionC" id="OptionC" required />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="OptionD" class="form-label">Option D</label>
+                        <input type="text" class="form-control" name="OptionD" id="OptionD" required />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="CorrectOption" class="form-label">Correct Option (A/B/C/D)</label>
+                    <input type="text" class="form-control" name="CorrectOption" id="CorrectOption" maxlength="1" required />
+                </div>
+
+                <button type="submit" class="btn btn-success"><i class="fas fa-plus-circle"></i> Add Question</button>
+            </form>
+
+            @if (!string.IsNullOrEmpty(ViewBag.Message as string))
+            {
+                <div class="alert alert-success mt-3" role="alert">
+                    @ViewBag.Message
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,116 @@
+﻿
+@{
+    ViewBag.Title = "AddInternship";
+}
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<html>
+<body>
+    <div class="container mt-2">
+        <div class="row">
+          
+            <div class="col-12">
+                <h3 class="card-title text-center text-secondary">Add new Internship</h3>
+                <div class="row mt-2">
+                    <div class="col-12">
+                        <div class="card-body">
+
+                            <form method="post" enctype="multipart/form-data" action="/Admin/AddInternship">
+                                <div class="row mb-4">
+                                    <div class=" col-sm-6">
+                                        <label class="form-label">Internship Title</label>
+                                        <input required type="text" name="title" class="form-control" placeholder="Enter job title">
+                                    </div>
+                                    <div class=" col-sm-6">
+                                        <label class="form-label">Number Of Post</label>
+                                        <input required type="number" name="noofpost" class="form-control" placeholder="Enter number of post">
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-sm-6">
+                                        <label class="form-label">About The Internship</label>
+                                        <textarea required class="form-control" name="about" placeholder="Enter the description" rows="5"></textarea>
+                                    </div>
+                               
+                                    <div class="col-sm-6">
+                                        <label class="form-label">Skills/Eligiblity</label>
+                                        <textarea required class="form-control" name="skill" placeholder="Enter the Skills" rows="5"></textarea>
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class=" col-sm-6">
+                                        <label class="form-label">Qualification/Education Required</label>
+                                        <input required type="text" name="qualification" class="form-control" placeholder="Enter the qualifiaction">
+                                    </div>
+                                    <div class=" col-sm-6">
+                                        <label class="form-label">duration</label>
+                                        <input required type="text" name="duration" class="form-control" placeholder="Enter the duration">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-4">
+                                    <div class=" col-sm-6">
+                                        <label class="form-label">Perks</label>
+                                        <input required type="text" name="perks" class="form-control" placeholder="Enter the perks">
+                                    </div>
+                                    <div class=" col-sm-6">
+                                        <label class="form-label">Last Date</label>
+                                        <input required type="date" name="lastdate" class="form-control" placeholder="Enter the last date to apply">
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-sm-6">
+                                        <label class="form-label">Salary</label>
+                                        <input required type="text" name="salary" class="form-control" placeholder="Enter the salary">
+                                    </div>
+                                    <div class=" col-sm-6">
+                                        <label class="form-label">Job Type</label>
+                                        <select required class="form-control" name="jobtype">
+                                            <option>Select Job Type</option>
+                                            <option>Work from home</option>
+                                            <option>Work from office</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class=" col-sm-6">
+                                        <label class="form-label">Company/Organization Name</label>
+                                        <input required type="text" name="company" class="form-control" placeholder="Enter the Company Name">
+                                    </div>
+                                    <div class=" col-sm-6">
+                                        <label class="form-label">Company/Organization Logo</label>
+                                        <input required type="file" name="logo" class="form-control" placeholder="Choose the company logo">
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class=" col-sm-6">
+                                        <label class="form-label">website</label>
+                                        <input required type="text" name="website" class="form-control" placeholder="Enter the official website">
+                                    </div>
+                                    <div class=" col-sm-6">
+                                        <label class="form-label">Email</label>
+                                        <input required type="Email" name="email" class="form-control" placeholder="Enter the company email">
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-sm-6">
+                                        <label class="form-label">Address</label>
+                                        <textarea required class="form-control" name="address" placeholder="Enter the work location"></textarea>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label">Company Information</label>
+                                        <textarea required class="form-control" name="companyinfo" placeholder="Enter the Company Information"></textarea>
+                                    </div>
+                                </div>
+                                <br />
+                                <button type="submit" class="btn btn-primary w-100">Register</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

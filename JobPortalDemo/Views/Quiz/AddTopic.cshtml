@@ -1,0 +1,51 @@
+﻿
+@{
+    ViewBag.Title = "AddTopic";
+}
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<h2>AddTopic</h2>
+
+@{
+    ViewBag.Title = "Add Topic";
+}
+
+@*<form method="post">
+        <label>Quiz Type:</label>
+        @Html.DropDownList("QuizTypeId", (SelectList)ViewBag.QuizTypes, "Select Type")
+        <br />
+        <label>Topic Name:</label>
+        <input type="text" name="Name" required />
+        <br />
+        <input type="submit" value="Add Topic" />
+    </form>
+
+    <p style="color:green">@ViewBag.Message</p>*@
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0"><i class="fas fa-plus-circle"></i> Add Quiz Topic</h4>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <div class="mb-3">
+                    <label for="QuizTypeId" class="form-label">Quiz Type</label>
+                    @Html.DropDownList("QuizTypeId", (SelectList)ViewBag.QuizTypes, "Select Type", new { @class = "form-select", @required = "required" })
+                </div>
+                <div class="mb-3">
+                    <label for="Name" class="form-label">Topic Name</label>
+                    <input type="text" class="form-control" name="Name" id="Name" required placeholder="Enter topic name">
+                </div>
+                <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Add Topic</button>
+            </form>
+            @if (!string.IsNullOrEmpty(ViewBag.Message as string))
+            {
+                <div class="alert alert-success mt-3" role="alert">
+                    @ViewBag.Message
+                </div>
+            }
+        </div>
+    </div>
+</div>

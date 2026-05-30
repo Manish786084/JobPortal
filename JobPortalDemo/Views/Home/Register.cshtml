@@ -1,0 +1,176 @@
+﻿@{
+    ViewBag.Title = "Register";
+}
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Registration Page</title>
+    <style>
+        body {
+            background-image: radial-gradient(green, red, blue);
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-body {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .card-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            border-radius: 10px;
+        }
+
+        .btn-primary {
+            background-color: #5cb85c;
+            border-color: #4cae4c;
+            font-size: 1.1rem;
+        }
+
+            .btn-primary:hover {
+                background-color: #4cae4c;
+                border-color: #398439;
+            }
+
+        .profile-img-preview {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .select-country {
+            padding: 0.75rem;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="row g-0" style="background-image: url('/assets/img/hero/h1_hero.jpg'); background-size: cover;">
+                        <div class="col-12">
+                            <div class="card-body">
+                                <h3 class="card-title text-center">Register</h3>
+                                <form method="post" action="/Home/Register" enctype="multipart/form-data" novalidate="novalidate">
+
+                                    <!-- Profile Picture Section -->
+                                    <div class="text-center mb-3">
+                                        <label for="profilePic" class="form-label">Profile Picture</label>
+                                        <input type="file" id="profilePic" name="ProfileImage" required class="form-control" accept="image/*" onchange="previewImage(event)">
+                                        <br>
+                                        <img id="profilePicPreview" class="profile-img-preview" src="/assets/img/default-profile.png" alt="Profile Picture Preview">
+                                    </div>
+
+                                    <!-- Full Name Section -->
+                                    <div class="mb-2">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" name="fullName" class="form-control" placeholder="Enter full name" required>
+                                    </div>
+
+                                    <!-- Username and Email Section -->
+                                    <div class="row">
+                                        <div class="mb-2 col-sm-6">
+                                            <label class="form-label">Username</label>
+                                            <input type="text" name="userName" class="form-control" placeholder="Enter username" required>
+                                        </div>
+                                        <div class="mb-2 col-sm-6">
+                                            <label class="form-label">Email</label>
+                                            <input type="email" name="Email" class="form-control" placeholder="Enter email" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- Password and Confirm Password Section -->
+                                    <div class="row">
+                                        <div class="mb-2 col-sm-6">
+                                            <label class="form-label">Password</label>
+                                            <input type="password" name="PasswordHash" class="form-control" placeholder="Enter password" required>
+                                        </div>
+                                        <div class="mb-2 col-sm-6">
+                                            <label class="form-label">Confirm Password</label>
+                                            <input type="password" name="confirmPassword" class="form-control" placeholder="Confirm password" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- Phone and Address Section -->
+                                    <div class="row">
+                                        <div class="mb-2 col-sm-6">
+                                            <label class="form-label">Phone Number</label>
+                                            <input type="text" name="phoneNumber" class="form-control" placeholder="Enter phone number" required>
+                                        </div>
+                                        <div class="mb-2 col-sm-6">
+                                            <label class="form-label">Address</label>
+                                            <input type="text" name="Address" class="form-control" placeholder="Enter address" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- Date of Birth and Country Section -->
+                                    <div class="row">
+                                        <div class="mb-2 col-sm-6">
+                                            <label class="form-label">Date of Birth</label>
+                                            <input type="date" required name="DateOfBirth" class="form-control"/> 
+                                        </div>
+                                        <div class="mb-2 col-sm-6">
+                                            <label class="form-label">Country</label>
+                                            <select class="form-select select-country" name="CountryId" required>
+                                                <option selected>Select country</option>
+                                                <option>USA</option>
+                                                <option>Canada</option>
+                                                <option>India</option>
+                                                <option>UK</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <button type="submit" class="btn btn-primary w-100">Register</button>
+                                </form>
+                                <p class="mt-3">Already have an account? <a href="/Home/Login">Sign In</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Image preview function for profile picture
+        function previewImage(event) {
+            var reader = new FileReader();
+            reader.onload = function() {
+                var output = document.getElementById('profilePicPreview');
+                output.src = reader.result;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
+</body>
+</html>

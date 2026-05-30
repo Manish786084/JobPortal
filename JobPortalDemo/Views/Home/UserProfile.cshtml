@@ -1,0 +1,139 @@
+﻿@{
+    ViewBag.Title = "User Profile";
+
+    // Get the image filename from ViewBag
+    string imageName = ViewBag.ProfileImagePath as string;
+
+    // Check if imageName is not empty or null, and generate the correct image path
+    string profileImagePath = string.IsNullOrEmpty(imageName)
+        ? Url.Content("~/Content/ProfileImages/default-user.png")  // Fallback image
+        : Url.Content("~/Content/ProfileImages/" + imageName);  // User's profile image
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-4 bg-light">
+                <div class="card-header text-center bg-gradient-primary text-white rounded-top-4 py-4">
+                    <h2 class="mb-0">👤 User Profile</h2>
+                </div>
+                <div class="card-body p-5">
+
+                    <div class="text-center mb-4">
+                        <!-- Display Profile Image with hover effect -->
+                        <div class="profile-img-container">
+                            <img src="@profileImagePath" class="rounded-circle border border-3 border-primary shadow zoom" alt="Profile Image" width="130" height="130" style="object-fit: cover;" />
+                        </div>
+
+                        <!-- User Name -->
+                        <h3 class="mt-3 fw-bold text-dark">@ViewBag.FullName</h3>
+                        <p class="text-muted fst-italic">@Session["Email"]</p>
+                    </div>
+
+                    <hr class="mb-4" />
+
+                    <!-- User Details -->
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-semibold"><i class="bi bi-person-fill"></i> Username:</div>
+                        <div class="col-sm-8">@ViewBag.UserName</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-semibold"><i class="bi bi-card-text"></i> Full Name:</div>
+                        <div class="col-sm-8">@ViewBag.FullName</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-semibold"><i class="bi bi-calendar-event"></i> Date of Birth:</div>
+                        <div class="col-sm-8">@ViewBag.DateOfBirth</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-semibold"><i class="bi bi-geo-alt-fill"></i> Address:</div>
+                        <div class="col-sm-8">@ViewBag.Address</div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <!-- Unique Buttons with hover effects -->
+                        <a href="/Home/EditProfile" class="btn btn-edit-profile btn-hover-effect px-4 rounded-pill me-2">
+                            <i class="bi bi-pencil-square"></i> Edit Profile
+                        </a>
+                        <a href="/Home/Logout" class="btn btn-logout btn-hover-effect px-4 rounded-pill">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add styles for unique button and hover effect -->
+<style>
+    /* Zoom effect on profile image */
+    .profile-img-container {
+        overflow: hidden;
+        position: relative;
+    }
+
+    .zoom {
+        transition: transform 0.3s ease;
+    }
+
+        .zoom:hover {
+            transform: scale(1.1);
+        }
+
+    /* Button Hover Effects */
+    .btn-hover-effect:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Unique Button Styles */
+    .btn-edit-profile {
+        background: linear-gradient(135deg, #0062E6, #33AEFF);
+        border: none;
+        color: white;
+        font-weight: bold;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-edit-profile:hover {
+            background: linear-gradient(135deg, #33AEFF, #0062E6);
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        }
+
+    .btn-logout {
+        background: #FF5733;
+        border: none;
+        color: white;
+        font-weight: bold;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-logout:hover {
+            background: #FF2C00;
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        }
+
+    /* Adjust card header background */
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #0062E6, #33AEFF);
+    }
+
+    /* Add some spacing and cleaner layout */
+    .card-body {
+        padding: 40px;
+    }
+
+    .text-dark {
+        color: #333 !important;
+    }
+</style>
+
+<!-- Optional: Include Bootstrap Icons if not already included -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" />

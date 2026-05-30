@@ -1,0 +1,40 @@
+﻿
+@{
+    ViewBag.Title = "ContactInfo";
+}
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h3 class="card-title text-center text-secondary">Contact Information</h3>
+
+@model System.Data.DataTable
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Message</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Subject</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (System.Data.DataRow row in Model.Rows)
+        {
+            <tr>
+                <td>@row["message"]</td>
+                <td>@row["name"]</td>
+                <td>@row["email"]</td>
+                <td>@row["subject"]</td>
+                <td>
+                    <a class="btn btn-outline-danger" href="@Url.Action("DeleteContact", "Admin", new { id = row["Id"] })"
+                       onclick="return confirm('Are you sure you want to delete this job?');">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

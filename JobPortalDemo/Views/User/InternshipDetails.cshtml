@@ -1,0 +1,87 @@
+﻿
+@{
+    ViewBag.Title = "InternshipDetails";
+}
+@{
+    var row = ViewBag.Internship as System.Data.DataRow;
+}
+
+
+<div class="container my-5 ">
+    <h3 class="text-center mb-3">Internship details</h3>
+    @if (row != null)
+    {
+        <div class="bg-body-tertiary border border-dark rounded-1 p-4">
+            <h4>@row["title"]</h4>
+            <b><a class="text-secondary text-decoration-none" href="#">@row["company"]</a></b>
+            <hr style="border-bottom:1px solid gray;" />
+            <p><i class="fas fa-map-marker-alt"></i> &nbsp; @row["address"]</p>
+            <ul class="d-lg-inline-flex">
+                <li class="text-secondary">Start Date</li>
+                <li class="mx-4 text-secondary">Duration</li>
+                <li class="mx-4 text-secondary">Stepend</li>
+                <li class="mx-4 text-secondary">Last Date</li>
+            </ul><br>
+            <ul class="d-lg-inline-flex">
+                <li class="text-secondary">Immediately</li>
+                <li class="mx-4 text-secondary">@row["duration"]</li>
+                <li class="mx-4 text-secondary">@row["salary"]</li>
+                <li class="mx-4 text-secondary"> @Convert.ToDateTime(row["lastdate"]).ToString("dd-MM-yyyy")</li>
+            </ul>
+
+            <div class="mt-4">
+                <ul class="d-lg-inline-flex mb-3">
+                    <li class="text-light badge-secondary mx-5 px-2 border rounded">Post Just Now</li>
+                    <br />
+                    <li class="mx-5 text-light badge-secondary px-2 border rounded">Internship</li>
+                </ul>
+                <div class="row">
+                    <div class="col-sm-9">
+                        <p class="mx-5 text-secondary">Be an early apllicant</p>
+                    </div>
+                    <div class="col-sm-3">
+                        <span><button class="py-2 px-3 btn-primary ms-2  text-center">Share</button>&nbsp;&nbsp;&nbsp;&nbsp;<button class=" ms-2 btn-primary  py-2 px-3 text-center"><a href="@row["website"]">Apply Now</a></button></span>
+                    </div>
+                </div>
+                <hr style="border-bottom:1px solid gray;" />
+
+
+            </div>
+            <div class="col-sm-12">
+                <h5>About the Internship</h5>
+
+                <h6>Key Responsiblities :</h6>
+                <p class="text-secondary">@Html.Raw(row["about"].ToString().Replace("\r\n", "<br />"))</p>
+                <hr style="border-bottom:1px solid gray;" />
+                <div>
+
+                    <h6>Skill(s) Required :</h6>
+                    <p>@row["skill"]</p><br />
+                    <h6>Qualification :</h6>
+                    <p class="text-secondary">@row["qualification"]</p><br />
+                    <h6>Perks:</h6>
+                    <p class="text-secondary">@row["perks"]</p>
+                    <br />
+                    <h6 class="mt-2">Number of opening:</h6>
+                    <p class="text-secondary">@row["noofpost"]</p>
+                </div>
+
+            </div>
+            <hr style="border-bottom:1px solid gray;" />
+            <h5>About the Organisation</h5>
+            <p class="text-secondary">@Html.Raw(row["companyinfo"].ToString().Replace("\r\n", "<br />"))</p>
+            <br />
+            <center>
+                <a href="@row["website"]" class="btn btn-success">Apply Now</a>
+            </center>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger text-center p-4 border border-danger rounded-1">
+            <h5>Internship not found</h5>
+            <p>The internship you are looking for does not exist or may have been removed.</p>
+            <a href="~/User/Internship" class="btn btn-primary">Back to Internships</a>
+        </div>
+    }
+</div>
